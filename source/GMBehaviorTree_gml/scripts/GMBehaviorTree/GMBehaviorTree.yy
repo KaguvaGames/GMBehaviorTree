@@ -1,0 +1,10 @@
+{
+  "$GMScript":"v1",
+  "%Name":"GMBehaviorTree",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"GMBehaviorTree",
+  "parent":{"name":"GMBehaviorTree","path":"folders/GMBehaviorTree.yy",},
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

@@ -1,0 +1,10 @@
+GMBehaviorTree contains no code, pictures or files of other people.
+
+- The reader and writer of BehaviorTree.CPP's XML format (versions 3 and 4) and the node types were written from
+  BehaviorTree.CPP's public documentation, https://www.behaviortree.dev. No code of BehaviorTree.CPP is in this repository.
+- The trees, the map and the routes of the demo and of the self-test were made for this repository and have its licence.
+- The demo draws only rectangles, circles and text: it has no pictures, sounds or fonts of its own.
+
+BehaviorTree.CPP is a library of its own, with the MIT licence. Groot2 is its editor, made by Auryn Robotics, with a licence of its
+own. Neither is part of this repository, and GMBehaviorTree doesn't need them to run. Trees you make with Groot2 are yours.
+GMBehaviorTree isn't made or endorsed by the makers of BehaviorTree.CPP or Groot2, or by YoYo Games.
