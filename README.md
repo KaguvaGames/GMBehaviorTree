@@ -68,7 +68,7 @@ a small bot play. The keys are T, L, G, P, space, N, Tab and B.
 The self-test checks every node type step by step, halting, ports, blackboards and subtrees, the XML reader and writer (also
 with mistakes in the files, which must give a clear message), the log, the debug view, 300 random trees, the demo played by a
 bot for three minutes, 107 guards at once and every button. Seven checksums of what happened must be the same on every
-platform: all gave `d7a00c1a5f84c19b`.
+platform: all eight gave `d7a00c1a5f84c19b`.
 
 | Platform | Passed | Failed | |
 |---|---|---|---|
@@ -78,11 +78,13 @@ platform: all gave `d7a00c1a5f84c19b`.
 | HTML5 (Edge, drawing in software) | 657 | 0 | one check fewer: a browser can't count the garbage collector's objects |
 | iOS (simulator) | 658 | 0 |  |
 | Android (emulator) | 658 | 0 |  |
+| iPhone 13 (real phone) | 658 | 0 |  |
+| Pixel 9 (real phone, Android 17) | 658 | 0 |  |
 
 All are VM builds of GameMaker 2024.14.4.268. The demo was played by its bot and its buttons were pressed by the self-test; no
-person played it.
+person played it. On both real phones the self-test started by itself and asked for no permissions.
 
-**Never tried:** real phones and tablets, YYC builds, Firefox and Safari, consoles, gamepads, touch by a person, trees made in
+**Never tried:** other phones and tablets, YYC builds, Firefox and Safari, consoles, gamepads, touch by a person, trees made in
 Groot2 by other people, more than 600 agents in a game.
 
 ### Speed
@@ -92,6 +94,8 @@ Microseconds for one tick, VM builds:
 | | bare guard tree, 25 nodes | one-node tree | each more node | demo, a guard a step* |
 |---|---|---|---|---|
 | Windows 11 (desktop PC) | 22.5 | 2.3 | 2.0 | 47 |
+| iPhone 13 | 9.6 | 1.1 | 1.0 | 20 |
+| Pixel 9 | 12.0 | 1.3 | 1.2 | 25 |
 | macOS (Mac mini, Apple silicon) | 10.5 | 1.2 | 1.0 | 21 |
 | HTML5 (Edge on a Windows laptop) | 8.4 | 0.9 | 0.8 | 22 |
 | iOS (simulator on the Mac mini) | 12.9 | 1.2 | 1.2 | 31 |
@@ -100,7 +104,7 @@ Microseconds for one tick, VM builds:
 
 \* with the guards' own actions: seeing, finding the way and walking, for 500 guards.
 
-So 500 characters ticking a 25-node tree every step cost about 5 to 11 ms a step on a desktop. Most games don't need that:
+So 500 characters ticking a 25-node tree every step cost about 5 to 11 ms a step on a desktop, and 5 to 6 ms on the two phones. Most games don't need that:
 tick each character 10 times a second, or a fifth of them each step. A tree costs about as much as a dozen GML function
 calls a node it reaches; nodes it doesn't reach cost nothing.
 
