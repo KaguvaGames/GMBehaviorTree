@@ -52,6 +52,20 @@ behavior_tree_destroy(bt);
 
 **Start here:** [from Groot2 to GameMaker](docs/GUIDE.md). All 89 functions: [docs/API.md](docs/API.md).
 
+## When to use it
+
+**A good choice for:**
+
+- Enemies with many habits: patrol, notice, chase, search and go back, without a tangle of if and state variables.
+- Teams where a designer draws the behaviour in the free Groot2 editor and a programmer writes the actions.
+- Finding out why an enemy did something: you can draw its tree live and keep a log.
+
+**Better with something else:**
+
+- Enemies with two or three states: a state variable and a switch are simpler and faster.
+- Finding a way around walls: it only decides what to do, so use mp_grid or GMRecast for the path.
+- Many hundreds of thinkers each step: 500 with a 25-node tree cost 5 to 11 ms on desktops, so use simple states or think less often.
+
 ## The demo
 
 Open `source/GMBehaviorTree_gml/GMBehaviorTree.yyp` and run it. Seven guards walk their rounds through a maze. Move the green
