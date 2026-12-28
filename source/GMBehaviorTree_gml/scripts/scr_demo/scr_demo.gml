@@ -82,7 +82,7 @@ function demo_world(guards = 7) {
         guards: [], player: { px: 2.5 * DEMO_CELL, py: DEMO_TOP + 19.5 * DEMO_CELL, fx: 1, fy: 0, bot_i: 0 }, rng: 12345,
         selected: 0, paused: false, step_once: false, show_tree: false, show_list: true, show_log: false, bot: false, catches: 0, shouts: 0,
         safe: 0, tick_us: 0, tick_avg: 0, ticks: 0, fake: undefined, buttons: [], info: "", visits: [0, 0, 0, 0], bot_path: demo_bot_path(),
-        held_from_button: false, last_mx: -1, last_my: -1
+        held_from_button: false, last_mx: -1, last_my: -1, museum: false
     };
     global.demo = D;
     for (yy = 0; yy < DEMO_H; yy++) {
@@ -387,6 +387,12 @@ function demo_begin(shots) {
     demo_load_trees();
     demo_world(7);
     global.demo.shots = shots;
+    global.demo.museum = !shots;
+    if (os_browser == browser_not_a_browser && environment_get_variable("GMBEHAVIORTREE_SHOW") != "") {
+        // the film: the thief walks by themselves
+        global.demo.bot = true;
+        repeat (60) demo_step();
+    }
     if (shots) {
         global.demo.bot = true;
         global.demo.shot_at = 0;
@@ -396,6 +402,7 @@ function demo_begin(shots) {
 /// The buttons along the top: [label, action, is it on?]
 function demo_buttons() {
     var D = global.demo, list = [
+        ["Museum", function() { global.demo.museum = !global.demo.museum; }, function() { return global.demo.museum; }],
         ["Tree view", function() { global.demo.show_tree = !global.demo.show_tree; }, function() { return global.demo.show_tree; }],
         ["List", function() { global.demo.show_list = !global.demo.show_list; }, function() { return global.demo.show_list; }],
         ["Log", function() { global.demo.show_log = !global.demo.show_log; }, function() { return global.demo.show_log; }],
@@ -404,7 +411,7 @@ function demo_buttons() {
         ["Next guard", function() { demo_select((global.demo.selected + 1) mod array_length(global.demo.guards)); }, undefined],
         ["+50 guards", function() { repeat (50) demo_add_random_guard(); }, undefined],
         ["Bot player", function() { global.demo.bot = !global.demo.bot; }, function() { return global.demo.bot; }],
-        ["Reset", function() { var b = global.demo.bot; demo_world(7); global.demo.bot = b; }, undefined]
+        ["Reset", function() { var b = global.demo.bot, m = global.demo.museum; demo_world(7); global.demo.bot = b; global.demo.museum = m; }, undefined]
     ], i, xx = 8, w;
     D.buttons = [];
     draw_set_font(-1);
@@ -459,6 +466,12 @@ function demo_step() {
         my = mouse_y;
         pressed = mouse_check_button_pressed(mb_left);
         held = mouse_check_button(mb_left);
+        if (D.museum && my >= DEMO_TOP && variable_global_exists("museum_view")) {
+            // the point of the floor under the mouse
+            var spot = global.museum_view.floor_at(mx, my);
+            mx = spot[0];
+            my = max(DEMO_TOP, spot[1]);
+        }
     }
     if (pressed) {
         b = demo_button_at(mx, my);
@@ -558,6 +571,13 @@ function demo_mood(g) {
 function demo_draw() {
     static mood_colour = [ #4a90d9, #e04848, #f0a030, #a070e0 ];
     var D = global.demo, i, r, g, p = D.player, n = array_length(D.guards);
+    if (D.museum) {
+        if (!variable_global_exists("museum_view")) global.museum_view = new demo_museum();
+        global.museum_view.draw();
+        if (global.museum_view.film) return;
+        demo_draw_panels();
+        return;
+    }
     draw_set_font(-1);
     draw_clear(#2b3038);
     draw_set_colour(#3b414c);
@@ -602,7 +622,13 @@ function demo_draw() {
         draw_text(g.px, g.py - 26 - (g.shout_time > 0 ? 14 : 0), cur);
         draw_set_halign(fa_left);
     }
-    // panels
+    demo_draw_panels();
+}
+
+/// The tree, the log, the buttons and the numbers: the same in both views
+function demo_draw_panels() {
+    var D = global.demo, n = array_length(D.guards), i;
+    draw_set_font(-1);
     if (D.selected < n) {
         var bt = D.guards[D.selected].bt;
         if (D.show_tree) {

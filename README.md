@@ -5,6 +5,10 @@ to their rounds, without a tangle of `if` and state variables. Draw the trees in
 [Groot2](https://www.behaviortree.dev/groot/) or write them in GML, give each character its copy, and tick it every step.
 Every function starts with `behavior_tree_`.
 
+![A museum at night: a guard's torch has found the thief, another one searches, and the guard's tree shows what it does](docs/museum.jpg)
+
+The demo, in 3D: guards look for you with their torches, red when they chase and amber when they search, while you take the gems. The button Museum changes to the flat view, which shows the same guards and trees. The light and its shadows are the demo's own shader.
+
 ![The demo: guards with the tree of the selected one](docs/picture.png)
 
 - **The nodes you know from BehaviorTree.CPP:** Sequence, Fallback, Parallel and their reactive and "with memory" kinds,
@@ -87,10 +91,10 @@ platform: all eight gave `d7a00c1a5f84c19b`.
 | Platform | Passed | Failed | |
 |---|---|---|---|
 | Windows 11 | 658 | 0 |  |
-| macOS (Apple silicon) | 658 | 0 |  |
+| macOS (Apple silicon) | 662 | 0 | with the museum (2026-12-27) |
 | Linux (Ubuntu, virtual machine) | 658 | 0 |  |
-| HTML5 (Edge, drawing in software) | 657 | 0 | one check fewer: a browser can't count the garbage collector's objects |
-| iOS (simulator) | 658 | 0 |  |
+| HTML5 (Edge, drawing in software) | 661 | 0 | with the museum (2026-12-27); one check fewer: a browser can't count the garbage collector's objects |
+| iOS (simulator) | 662 | 0 | with the museum (2026-12-27) |
 | Android (emulator) | 658 | 0 |  |
 | iPhone 13 (real phone) | 658 | 0 |  |
 | Pixel 9 (real phone, Android 17) | 658 | 0 |  |

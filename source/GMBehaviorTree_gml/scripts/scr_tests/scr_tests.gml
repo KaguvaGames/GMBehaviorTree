@@ -929,6 +929,16 @@ function test_demo_buttons() {
     test_same(D.ticks, 0, "Reset: time back to 0");
     test_same(D.bot, true, "Reset keeps the bot");
     test_same(D.selected, 0, "Reset: the first guard");
+    // the museum: the same demo in 3D
+    test_ok(demo_press("Museum") && D.museum, "Museum on");
+    demo_draw();
+    var view = global.museum_view, at = view.seen_at(12.5, 9.5, 0), back = view.floor_at(at[0], at[1]), b = buffer_create(room_width * room_height * 4, buffer_fixed, 1), bright = 0, k;
+    test_ok(abs(back[0] / DEMO_CELL - 12.5) < 0.01 && abs((back[1] - DEMO_TOP) / DEMO_CELL - 9.5) < 0.01, "a point of the floor is found again under the mouse");
+    buffer_get_surface(b, view.surfaces[0], 0);
+    for (k = 0; k < buffer_get_size(b); k += 404) if (buffer_peek(b, k, buffer_u8) + buffer_peek(b, k + 1, buffer_u8) + buffer_peek(b, k + 2, buffer_u8) > 240) bright++;
+    buffer_delete(b);
+    test_ok(bright > 60, "the torches light the museum (" + string(bright) + " points)");
+    test_ok(demo_press("Museum") && !D.museum, "Museum off");
     test_ok(demo_press("No such button") == false, "an unknown button");
     // a click on the map away from guards and buttons walks the player there when held (not with the bot)
     D.bot = false;
