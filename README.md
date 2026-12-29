@@ -142,12 +142,12 @@ Checked on 24 December 2026.
 
 ## Support
 
-GMBehaviorTree is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva Games
+GMBehaviorTree is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva
 on Ko-fi: https://ko-fi.com/kaguva. Tips pay for new extensions and test devices. They are never required.
 
 ## Licence
 
-Free for any purpose, also in games you sell, with one line in the credits: "Uses GMBehaviorTree by Kaguva Games". See
+Free for any purpose, also in games you sell, with one line in the credits: "Uses GMBehaviorTree by Kaguva". See
 [LICENSE](LICENSE).
 
 GMBehaviorTree isn't made or endorsed by the makers of BehaviorTree.CPP or Groot2, or by YoYo Games. No part of them is in

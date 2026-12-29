@@ -1,5 +1,5 @@
 // GMBehaviorTree: behaviour trees for game AI, in GML, for every platform.
-// Free, also in games you sell: "Uses GMBehaviorTree by Kaguva Games". See LICENSE.
+// Free, also in games you sell: "Uses GMBehaviorTree by Kaguva". See LICENSE.
 //
 // A tree is first described (in GML with behavior_tree_define, or from the XML that Groot2 writes with behavior_tree_load_xml),
 // then made into one runnable copy per agent with behavior_tree_create, and ticked by the game with behavior_tree_tick.
