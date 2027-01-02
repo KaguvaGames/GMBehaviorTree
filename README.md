@@ -108,7 +108,7 @@ platform: all eight gave `d7a00c1a5f84c19b`.
 | HTML5 (Edge) | 691 | 0 | with the four scenes (2027-01-01); one check fewer: a browser can't count the garbage collector's objects |
 | iOS (simulator) | 662 | 0 | with the museum (2026-12-27) |
 | Android (emulator) | 658 | 0 |  |
-| iPhone 13 (real phone) | 658 | 0 |  |
+| iPhone 13 (real phone) | 692 | 0 | with the museum and the four scenes, each at 60 frames a second (2027-01-02) |
 | Pixel 9 (real phone, Android 17) | 658 | 0 |  |
 
 All are VM builds of GameMaker 2024.14.4.268. The demo was played by its bot and its buttons were pressed by the self-test; no
