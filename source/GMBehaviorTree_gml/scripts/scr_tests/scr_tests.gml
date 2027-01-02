@@ -110,6 +110,7 @@ function test_begin() {
     test_add("demo: buttons", test_demo_buttons);
     test_add("speed", test_speed);
     test_add("speed of GML itself", test_basics);
+    test_add("the scenes with one tree each", test_stages);
 }
 
 function test_add(name, f) {
@@ -1046,4 +1047,57 @@ function test_basics() {
     array_push(global.test.speed, line);
     test_log(line);
     test_ok(v != -1, "measured");
+}
+
+/// "More scenes": each one is opened by its button, runs, draws something, and goes back to the menu.
+function test_stages() {
+    demo_world(7);
+    test_ok(demo_press("More scenes"), "button More scenes");
+    demo_step();
+    var D = global.demo, list = demo_stage_list(), i, k, n, S, c, low, high, lit, names;
+    test_ok(is_struct(D.stage), "a scene is open");
+    for (i = 0; i < array_length(list); i++) {
+        test_ok(demo_stage_press(list[i].title), "button " + list[i].title);
+        S = D.stage;
+        test_same(S.key, list[i].key, "scene " + list[i].key);
+        S.bot = true;
+        names = {};
+        n = 0;
+        repeat (840) {
+            S.play();
+            c = behavior_tree_current_name(S.shown.tree);
+            if (c != "" && !variable_struct_exists(names, c)) { names[$ c] = true; n++; }
+        }
+        test_ok(n > 1, list[i].key + ": its tree went through " + string(n) + " nodes");
+        S.draw(480, 270);
+        low = 255;
+        high = 0;
+        for (k = 0; k < 40; k++) {
+            c = surface_getpixel(S.surfaces[4], 20 + (k mod 8) * 50, 30 + (k div 8) * 45);
+            lit = colour_get_value(c & $ffffff);
+            low = min(low, lit);
+            high = max(high, lit);
+        }
+        test_ok(high > 90 && high - low > 30, list[i].key + ": it drew a picture, from " + string(low) + " to " + string(high));
+        // the whole page with its buttons, as a player sees it
+        c = surface_create(room_width, room_height);
+        surface_set_target(c);
+        demo_stage_draw();
+        surface_reset_target();
+        if (!test_web()) surface_save(c, "gmbehaviortree_scene_" + list[i].key + ".png");
+        surface_free(c);
+        lit = 0;
+        for (k = 0; k < behavior_tree_node_count(S.shown.tree); k++) if (behavior_tree_node_ticked(S.shown.tree, k)) lit++;
+        test_ok(lit > 0, list[i].key + ": " + string(lit) + " nodes of its tree are lit");
+        for (k = 0; k < array_length(S.buttons); k++) { test_ok(demo_stage_press(S.buttons[k][0]), "button " + S.buttons[k][0]); repeat (60) S.play(); }
+        if (S.key == "herd") {
+            repeat (240) S.play();
+            n = 0;
+            for (k = 0; k < array_length(S.flock); k++) if (behavior_tree_find(S.flock[k].bt, "charges") >= 0) n++;
+            test_same(n, array_length(S.flock), "every sheep has the new tree");
+        }
+    }
+    test_ok(demo_stage_press("Back to menu"), "button Back to menu");
+    test_ok(!is_struct(D.stage), "back in the demo");
+    demo_step();
 }

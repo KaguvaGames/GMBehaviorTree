@@ -76,13 +76,16 @@ function demo_bot_path() {
 /// Makes the map, the player and the first guards. Everything the demo knows is in global.demo.
 function demo_world(guards = 7) {
     var rows = demo_map_rows(), i, x0, yy, D;
-    if (variable_global_exists("demo") && is_struct(global.demo)) demo_clear_guards();
+    if (variable_global_exists("demo") && is_struct(global.demo)) {
+        demo_clear_guards();
+        if (is_struct(global.demo.stage)) global.demo.stage.clean();
+    }
     D = {
         grid: array_create(DEMO_W * DEMO_H, 0), rects: [], fields: array_create(DEMO_W * DEMO_H, undefined), queue: array_create(DEMO_W * DEMO_H, 0),
         guards: [], player: { px: 2.5 * DEMO_CELL, py: DEMO_TOP + 19.5 * DEMO_CELL, fx: 1, fy: 0, bot_i: 0 }, rng: 12345,
         selected: 0, paused: false, step_once: false, show_tree: false, show_list: true, show_log: false, bot: false, catches: 0, shouts: 0,
         safe: 0, tick_us: 0, tick_avg: 0, ticks: 0, fake: undefined, buttons: [], info: "", visits: [0, 0, 0, 0], bot_path: demo_bot_path(),
-        held_from_button: false, last_mx: -1, last_my: -1, museum: false
+        held_from_button: false, last_mx: -1, last_my: -1, museum: false, stage: undefined
     };
     global.demo = D;
     for (yy = 0; yy < DEMO_H; yy++) {
@@ -388,6 +391,7 @@ function demo_begin(shots) {
     demo_world(7);
     global.demo.shots = shots;
     global.demo.museum = !shots;
+    if (demo_film_init()) return;       // films one of the scenes (scr_stage)
     if (os_browser == browser_not_a_browser && environment_get_variable("GMBEHAVIORTREE_SHOW") != "") {
         // the film: the thief walks by themselves
         global.demo.bot = true;
@@ -411,6 +415,7 @@ function demo_buttons() {
         ["Next guard", function() { demo_select((global.demo.selected + 1) mod array_length(global.demo.guards)); }, undefined],
         ["+50 guards", function() { repeat (50) demo_add_random_guard(); }, undefined],
         ["Bot player", function() { global.demo.bot = !global.demo.bot; }, function() { return global.demo.bot; }],
+        ["More scenes", function() { demo_stage_open("dragon"); }, undefined],
         ["Reset", function() { var b = global.demo.bot, m = global.demo.museum; demo_world(7); global.demo.bot = b; global.demo.museum = m; }, undefined]
     ], i, xx = 8, w;
     D.buttons = [];
@@ -453,6 +458,7 @@ function demo_select(i) {
 
 /// One step of the demo: input, the player, every guard's tree, catching.
 function demo_step() {
+    if (is_struct(global.demo.stage)) { demo_stage_step(); return; }
     var D = global.demo, p = D.player, mx, my, pressed, held, b, i, g;
     // pointer: the self-test's pretend click, or the mouse / a finger
     if (!is_undefined(D.fake)) {
@@ -571,6 +577,7 @@ function demo_mood(g) {
 function demo_draw() {
     static mood_colour = [ #4a90d9, #e04848, #f0a030, #a070e0 ];
     var D = global.demo, i, r, g, p = D.player, n = array_length(D.guards);
+    if (is_struct(D.stage)) { demo_stage_draw(); return; }
     if (D.museum) {
         if (!variable_global_exists("museum_view")) global.museum_view = new demo_museum();
         global.museum_view.draw();

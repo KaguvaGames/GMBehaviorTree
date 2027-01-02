@@ -1,0 +1,9 @@
+{
+  "$GMShader":"",
+  "%Name":"shd_bt_card",
+  "name":"shd_bt_card",
+  "parent":{"name":"Demo","path":"folders/Demo.yy",},
+  "resourceType":"GMShader",
+  "resourceVersion":"2.0",
+  "type":1,
+}

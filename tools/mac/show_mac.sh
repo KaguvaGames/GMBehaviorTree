@@ -1,6 +1,8 @@
 #!/bin/bash
 # Renders the showcase's film on the Mac, after run_mac.sh has built it: pictures in the runner's save folder, show/0000.png...
 #     bash tools/mac/show_mac.sh 1|quick
+# One of "More scenes": start the game with GMBEHAVIORTREE_STAGE=dragon|herd|village|boss, _FROM=<first second> and _LONG=<seconds>
+# instead; the pictures, one for each 1/60 s, are in gmbehaviortree_show_<scene>.
 D=/tmp/gmbehaviortree/bin/game.ios; RT=$(ls -d /Users/Shared/GameMakerStudio2/Cache/runtimes/runtime-* | sort -V | tail -1); L=/tmp/gmbehaviortree/show.log
 S="$HOME/Library/Application Support/com.yoyogames.macyoyorunner/show"; rm -rf "$S"; rm -f "$L"
 open -n -a "$RT/mac/YoYo Runner.app" --stdout "$L" --stderr "$L" --env GMBEHAVIORTREE_SHOW=${1:-1} --args -game "$D"

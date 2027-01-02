@@ -81,19 +81,31 @@ a small bot play. The keys are T, L, G, P, space, N, Tab and B.
 
 ![The tree view](docs/tree_view.png)
 
+**More scenes** opens four small 3D scenes, each with the tree of its main character lit up beside it. They play by themselves until
+you take over. They need a good graphics card: in a browser with an Intel HD Graphics 630 they ran at only 2 to 9 frames
+a second. They were not tried on phones.
+
+![The four scenes: a giant of stone, a dragon, two hundred sheep with a wolf, and a village](docs/scenes.jpg)
+
+- **The dragon:** it sleeps on its gold, hears the thief, breathes fire, hunts, searches, gives up and goes home. You are the thief.
+- **Two hundred sheep:** each has its own copy of a 14-node tree. Press "Change the tree" while it runs: the card "runs away" becomes
+  "charges", and the flock turns on the wolf. The scene defines the tree again and gives each sheep a new copy with its old blackboard.
+- **A village and its day:** fifteen people work, eat, hide from the rain, dance at the fire and go to bed, all with one tree.
+- **The giant of stone:** it smashes, throws rocks, brings down a rain of stones when it is hurt, and falls apart. You are the knight.
+
 ## Tested
 
 The self-test checks every node type step by step, halting, ports, blackboards and subtrees, the XML reader and writer (also
 with mistakes in the files, which must give a clear message), the log, the debug view, 300 random trees, the demo played by a
-bot for three minutes, 107 guards at once and every button. Seven checksums of what happened must be the same on every
+bot for three minutes, 107 guards at once, every button and the four scenes. Seven checksums of what happened must be the same on every
 platform: all eight gave `d7a00c1a5f84c19b`.
 
 | Platform | Passed | Failed | |
 |---|---|---|---|
-| Windows 11 | 658 | 0 |  |
-| macOS (Apple silicon) | 662 | 0 | with the museum (2026-12-27) |
-| Linux (Ubuntu, virtual machine) | 658 | 0 |  |
-| HTML5 (Edge, drawing in software) | 661 | 0 | with the museum (2026-12-27); one check fewer: a browser can't count the garbage collector's objects |
+| Windows 11 | 692 | 0 | with the four scenes (2027-01-01) |
+| macOS (Apple silicon) | 692 | 0 | with the four scenes (2027-01-01) |
+| Linux (Ubuntu, virtual machine) | 692 | 0 | with the four scenes (2027-01-01) |
+| HTML5 (Edge) | 691 | 0 | with the four scenes (2027-01-01); one check fewer: a browser can't count the garbage collector's objects |
 | iOS (simulator) | 662 | 0 | with the museum (2026-12-27) |
 | Android (emulator) | 658 | 0 |  |
 | iPhone 13 (real phone) | 658 | 0 |  |

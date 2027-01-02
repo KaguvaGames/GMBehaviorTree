@@ -1,0 +1,9 @@
+{
+  "$GMShader":"",
+  "%Name":"shd_bt_spark",
+  "name":"shd_bt_spark",
+  "parent":{"name":"Demo","path":"folders/Demo.yy",},
+  "resourceType":"GMShader",
+  "resourceVersion":"2.0",
+  "type":1,
+}
